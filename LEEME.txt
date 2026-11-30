@@ -1,0 +1,33 @@
+PRÁCTICA Nro. 2: CRUD CON FLASK Y DOS TABLAS RELACIONADAS
+Materia: INF-133
+1. REQUISITOS PREVIOS
+- Python 3.10 o superior
+- XAMPP (servicios Apache y MySQL activos)
+
+2. CONFIGURACIÓN DE LA BASE DE DATOS
+- Abrir phpMyAdmin en http://localhost/phpmyadmin
+- Crear una base de datos llamada: academico
+- Importar el archivo academico.sql incluido en este repositorio.
+- Credenciales utilizadas por defecto en db.py:
+  * Host: localhost
+  * Usuario: root
+  * Contraseña: (vacía)
+  * Base de datos: academico
+
+3. INSTALACIÓN Y EJECUCIÓN DEL PROYECTO
+Abrir una terminal (CMD) en la carpeta raíz del proyecto y ejecutar:
+
+a) Crear el entorno virtual:
+   python -m venv venv
+
+b) Activar el entorno virtual (en Windows):
+   venv\Scripts\activate
+
+c) Instalar las dependencias:
+   pip install -r requirements.txt
+
+d) Ejecutar la aplicación:
+   python app.py
+
+e) Abrir el navegador web en:
+   http://127.0.0.1:5000
