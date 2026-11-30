@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Nueva Carrera' if modo == 'crear' else 'Editar Carrera' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h2 class="h5 mb-0">{{ 'Registrar Nueva Carrera' if modo == 'crear' else 'Editar Carrera' }}</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-semibold">Nombre de la carrera <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nombre" name="nombre"
+                               maxlength="100" required
+                               value="{{ carrera.nombre or '' }}"
+                               placeholder="Ej. Ingeniería de Sistemas">
+                        <div class="form-text">Máximo 100 caracteres. Debe ser único.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="descripcion" class="form-label fw-semibold">Descripción</label>
+                        <textarea class="form-control" id="descripcion" name="descripcion"
+                                  rows="3" maxlength="255"
+                                  placeholder="Breve descripción de la carrera (opcional)">{{ carrera.descripcion or '' }}</textarea>
+                        <div class="form-text">Máximo 255 caracteres.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('listar_carreras') }}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">
+                            {{ 'Guardar Carrera' if modo == 'crear' else 'Actualizar Carrera' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada (404){% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-7 text-center">
+        <div class="card shadow-sm border-0 p-5">
+            <h1 class="display-1 fw-bold text-primary">404</h1>
+            <h2 class="h4 mb-3">Registro o página no encontrada</h2>
+            <p class="text-muted mb-4">
+                La ruta solicitada no existe o el registro que intentas consultar fue eliminado.
+            </p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{{ url_for('listar_carreras') }}" class="btn btn-primary">Ir a Carreras</a>
+                <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-outline-secondary">Ir a Estudiantes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
